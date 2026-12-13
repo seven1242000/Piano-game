@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f7">
+<title>三麗鷗夢幻鋼琴樂園</title>
+<style>
+:root{--pink:#ef9bc7;--deep:#a85d91;--lav:#c9b7f4;--ink:#704d70;--cream:#fffafc}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#fff3f8,#f5f0ff 55%,#eef8ff);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #8e70cb;outline-offset:3px}
+.wrap{width:min(960px,100%);margin:auto;padding:24px 18px 50px}
+header{text-align:center;margin:8px auto 22px}h1{font-size:clamp(26px,5vw,42px);margin:0;color:#bd6da2;letter-spacing:1px;text-shadow:0 2px white}header p{margin:8px 0;color:#9a7898}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pill{background:#ffffffc9;border:1px solid #f3d8e9;border-radius:99px;padding:7px 13px;font-size:13px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{background:#ffffffd9;border:1px solid #f2d9e9;border-radius:24px;padding:20px;box-shadow:0 10px 30px #bd8ab51c}
+h2{font-size:19px;margin:0 0 12px;color:#a96195}.timer{text-align:center;background:linear-gradient(135deg,#fff0f7,#f0ebff);border-radius:20px;padding:17px}
+.time{font-size:clamp(44px,9vw,66px);font-weight:900;letter-spacing:2px;color:#b86b9e;font-variant-numeric:tabular-nums;line-height:1.15}
+.track{height:11px;background:#f1dce9;border-radius:20px;overflow:hidden;margin:12px 0 8px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ee9bc5,#b8a3f2);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#9c7a99}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.primary,.secondary{border-radius:99px;padding:11px 18px;font-weight:800}.primary{background:linear-gradient(100deg,#ed91bd,#bd9be9);color:white;box-shadow:0 4px 0 #d27eae}.secondary{background:#fff;border:1px solid #efcfe2;color:#a45d91}.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.scene{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fff0f7,#f0edff);border-radius:20px;padding:16px;overflow:hidden;position:relative}
+.scene:before,.scene:after{content:"✦";position:absolute;color:#e7b2d2;font-size:25px;animation:twinkle 1.8s infinite alternate}.scene:before{top:18px;left:22px}.scene:after{right:24px;bottom:18px}
+.face{font-size:76px;line-height:1.3;filter:drop-shadow(0 5px 5px #c9a6c9)}.scene.playing .face{animation:bounce .55s infinite alternate}
+.keys{display:flex;gap:3px;margin-top:9px}.key{width:22px;height:34px;border:1px solid #d7bfd4;background:white;border-radius:0 0 5px 5px;animation:key .5s infinite alternate}.key:nth-child(even){animation-delay:.25s}
+@keyframes bounce{to{transform:translateY(-8px) rotate(3deg)}}@keyframes key{to{background:#f7b9dc;transform:scaleY(.86);transform-origin:top}}@keyframes twinkle{to{opacity:.25;transform:scale(.7) rotate(25deg)}}
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff5fa;border:1px dashed #e9b8d5;border-radius:17px;padding:13px;margin-top:12px}.ticket strong{font-size:25px;color:#bd6da2}
+.collection{grid-column:1/-1}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.card{background:#fff;border:1px solid #f0d8e9;border-radius:16px;padding:12px 5px;text-align:center;min-width:0}.card .emoji{font-size:36px}.card .name{font-size:12px;font-weight:800;margin-top:4px}.card .count{font-size:11px;color:#a98aa5}.locked{filter:grayscale(1);opacity:.55}
+.notice{text-align:center;font-size:12px;color:#a88ca5;margin-top:18px}.modal{position:fixed;inset:0;background:#4d345d88;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{width:min(390px,100%);background:linear-gradient(145deg,#fff4f9,#f3efff);border:2px solid white;border-radius:27px;padding:25px;text-align:center;box-shadow:0 20px 60px #39213e55;animation:appear .35s ease}.modalbox .face{font-size:100px}.modalbox h2{font-size:24px;margin:8px}.rarity{display:inline-block;border-radius:99px;background:#fff;padding:5px 12px;font-size:12px;color:#ad6b9e}@keyframes appear{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:680px){.wrap{padding:17px 13px 35px}.grid{grid-template-columns:1fr}.collection{grid-column:auto}.cards{gap:6px}.card{padding:9px 2px}.card .emoji{font-size:29px}.card .name{font-size:10px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>🎀 三麗鷗夢幻鋼琴樂園 🎀</h1>
+ <p>認真練琴・收集可愛夥伴・成為鋼琴小達人</p>
+ <div class="pills"><span class="pill">🎹 每練琴 10 分鐘</span><span class="pill">🎁 解鎖 1 次抽卡</span><span class="pill">💗 收集全部夥伴</span></div>
+</header>
+<main class="grid">
+ <section class="panel">
+  <h2>🌸 今日練琴任務</h2>
+  <div class="timer">
+   <div class="time" id="clock">10:00</div>
+   <div class="track"><div class="bar" id="bar"></div></div>
+   <div class="meta"><span id="elapsed">已練習 0 分鐘</span><span id="round">第 1 次挑戰</span></div>
+   <div class="actions">
+    <button class="primary" id="start">▶ 開始練琴</button>
+    <button class="secondary" id="pause">暫停</button>
+    <button class="secondary" id="reset">重新計時</button>
+   </div>
+  </div>
+  <div class="ticket"><div><b>🎟️ 我的抽卡券</b><div style="font-size:12px;color:#a789a2">每完成一輪 10 分鐘就獲得一張</div></div><strong id="tickets">0 張</strong></div>
+  <button class="primary" id="draw" style="width:100%;margin-top:12px" disabled>✨ 我要抽卡！</button>
+ </section>
+ <section class="panel">
+  <h2>🎹 角色鋼琴舞台</h2>
+  <div class="scene" id="scene"><div class="face">🎼</div><b>準備好開始練琴了嗎？</b><span style="font-size:13px;margin-top:5px">完成 10 分鐘，解鎖驚喜角色！</span></div>
+  <div class="notice">抽到角色後，看看牠開心彈琴的樣子！</div>
+ </section>
+ <section class="panel collection">
+  <h2>📖 我的夢幻收藏冊 <span style="float:right;font-size:13px;font-weight:500" id="colCount">0 / 5 位</span></h2>
+  <div class="cards" id="cards"></div>
+ </section>
+</main>
+<p class="notice">🌟 練習時專心聽老師、看琴譜；休息時間再來抽卡喔！<br>本網站的角色符號與動畫為簡易示意版本。</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wonTitle">
+ <div class="modalbox"><div style="font-size:14px;color:#a46b99">✨ 恭喜獲得新夥伴 ✨</div><div class="face" id="wonFace">🎀</div><span class="rarity" id="wonRarity">普通</span><h2 id="wonTitle">Hello Kitty</h2><p id="wonLine">今天也要優雅地彈琴喔！</p><button class="primary" id="close">太棒了！</button></div>
+</div>
+<script>
+(()=>{
+const chars=[
+ {name:'Hello Kitty',face:'🎀',rarity:'普通',line:'今天也要優雅地彈琴喔！',bg:'#ffe5ef'},
+ {name:'美樂蒂',face:'🐰',rarity:'普通',line:'每個音符都是甜甜的魔法！',bg:'#ffe0eb'},
+ {name:'酷洛米',face:'😈',rarity:'稀有',line:'哼！你今天表現得不錯嘛！',bg:'#eee4ff'},
+ {name:'大耳狗',face:'☁️',rarity:'稀有',line:'跟著音樂一起飛翔吧！',bg:'#e5f4ff'},
+ {name:'布丁狗',face:'🍮',rarity:'超稀有',line:'彈得好棒！一起來慶祝吧！',bg:'#fff1cf'}
+];
+let elapsed=0,tickets=0,counts=[0,0,0,0,0],running=false,interval=null;
+const $=id=>document.getElementById(id);
+function render(){
+ const remain=600-(elapsed%600);
+ $('clock').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
+ $('bar').style.width=((elapsed%600)/6)+'%';
+ $('elapsed').textContent='已練習 '+Math.floor(elapsed/60)+' 分鐘';
+ $('round').textContent='第 '+(Math.floor(elapsed/600)+1)+' 次挑戰';
+ $('tickets').textContent=tickets+' 張';
+ $('draw').disabled=tickets===0;
+ $('start').disabled=running;
+ $('start').textContent=running?'練琴中…':'▶ 開始練琴';
+ $('colCount').textContent=counts.filter(Boolean).length+' / 5 位';
+ $('cards').innerHTML=chars.map((c,i)=>`<div class="card ${counts[i]?'':'locked'}" style="background:${counts[i]?c.bg:'#f8f5f8'}"><div class="emoji">${counts[i]?c.face:'🔒'}</div><div class="name">${counts[i]?c.name:'???'}</div><div class="count">${counts[i]?'收藏 × '+counts[i]:'尚未解鎖'}</div></div>`).join('');
+}
+function stop(){running=false;clearInterval(interval);interval=null;render()}
+function celebrate(){tickets++;stop();$('scene').innerHTML='<div class="face">🎉✨🎹</div><b style="font-size:19px">太棒了！完成 10 分鐘！</b><span style="margin-top:7px">獲得一張夢幻抽卡券 💗</span><span style="font-size:13px;margin-top:5px">快來抽出今天的陪練夥伴吧！</span>'}
+$('start').onclick=()=>{if(running)return;running=true;render();interval=setInterval(()=>{elapsed++;if(elapsed%600===0)celebrate();else render()},1000)};
+$('pause').onclick=stop;
+$('reset').onclick=()=>{stop();elapsed=0;render()};
+$('draw').onclick=()=>{
+ if(!tickets)return;tickets--;
+ // Slightly lower chance for the rarest character.
+ const r=Math.random(),n=r<.28?0:r<.53?1:r<.70?2:r<.88?3:4;
+ const c=chars[n];counts[n]++;
+ $('wonFace').textContent=c.face;$('wonTitle').textContent=c.name;$('wonRarity').textContent=c.rarity;$('wonLine').textContent=c.line;
+ $('modal').classList.add('show');
+ $('scene').classList.add('playing');
+ $('scene').innerHTML=`<div class="face">${c.face}</div><b>${c.name} 正在彈琴！</b><div class="keys"><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i></div><span style="font-size:13px;margin-top:8px">🎵 ${c.line}</span>`;
+ render();
+};
+$('close').onclick=()=>$('modal').classList.remove('show');
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+render();
+})();
+</script>
+</body>
+</html>
